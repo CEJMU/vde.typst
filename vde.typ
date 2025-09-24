@@ -1,9 +1,12 @@
+#import "@preview/linguify:0.4.2": *
+
 #let conf(
   title: "Title",
   authors: "Authors",
   affiliations: "Affiliation",
   email: "Email",
   abstract: "Abstract",
+  lang: "en",
   doc
 ) = {
 
@@ -21,13 +24,21 @@
 
   set text(
     font: "Times New Roman",
-    size: 10pt
+    size: 10pt,
+    lang: lang,
+    hyphenate: auto
   )
 
   set par(
     first-line-indent: 0pt,
     justify: true,
+    linebreaks: "optimized",
+    leading: 0.5em
   )
+
+  // Language:
+  let lang-data = toml("lang.toml")
+  set-database(lang-data)
 
   // Bibliography:
   set bibliography(style: "ieee")
@@ -37,6 +48,9 @@
   show heading.where(level: 1): set text(size: 14pt)
   show heading.where(level: 2): set text(size: 12pt)
   show heading.where(level: 3): set text(size: 10pt)
+
+  show selector(<nonumber>): set heading(numbering: none)
+
 
   // Tables:
   show table: set par(justify: false)
@@ -67,7 +81,7 @@
   [
     #v(0.25cm)
 
-    #text(size: 14pt, [*Abstract*])
+    #text(size: 14pt, weight: "bold", linguify("abstract"))
 
     #abstract
 

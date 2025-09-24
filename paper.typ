@@ -12,6 +12,7 @@
   ),
   email: [{max,erika}\@university.de, erika\@company.de],
   abstract: [#lorem(100)],
+  lang: "en",
   doc
 )
 
@@ -62,6 +63,9 @@
   caption: [A curious figure.], 
   placement: top
 )
+
+= Acknowledgements
+#lorem(100)
 
 = References
 The paper @henpat_19 is a very interesting paper
