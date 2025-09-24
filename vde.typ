@@ -20,7 +20,7 @@
     ),
   )
 
-  set columns(gutter: 12pt)
+  set columns(gutter: 16pt)
 
   set text(
     font: "Times New Roman",
