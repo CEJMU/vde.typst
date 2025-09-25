@@ -1,6 +1,6 @@
 #import "@preview/linguify:0.4.2": *
 
-#let conf(
+#let vde(
   title: "Title",
   authors: "Authors",
   affiliations: "Affiliation",
@@ -26,14 +26,16 @@
     font: "Times New Roman",
     size: 10pt,
     lang: lang,
-    hyphenate: auto
+    hyphenate: auto,
+    spacing: .22em // Distance between letters
   )
 
   set par(
     first-line-indent: 0pt,
     justify: true,
     linebreaks: "optimized",
-    leading: 0.5em
+    leading: 0.55em,
+    spacing: 1em
   )
 
   // Language:
@@ -44,13 +46,18 @@
   set bibliography(style: "ieee")
 
   // Headings:
-  set heading(numbering: "1.1.1")
+  set heading(
+    numbering: "1.1.1",
+    hanging-indent: 2em
+  )
   show heading.where(level: 1): set text(size: 14pt)
   show heading.where(level: 2): set text(size: 12pt)
   show heading.where(level: 3): set text(size: 10pt)
 
-  show selector(<nonumber>): set heading(numbering: none)
+  show heading: set block(below: 1.2em)
+  show heading: it => if it.numbering == none { it } else { block(counter(heading).display(it.numbering) + h(1.5em) + it.body) }
 
+  show selector(<nonumber>): set heading(numbering: none)
 
   // Tables:
   show table: set par(justify: false)
@@ -69,19 +76,20 @@
   // Header and Document:
   text(size: 16pt, weight: "bold", title)
   v(0pt)
+  linebreak()
   for (author) in (authors) {
     author.name + super[#author.affiliation] + if author != authors.last() { ", " } else { "" }
   }
   linebreak()
   for(affiliation) in (affiliations) {
-    super[#affiliation.id] + " " + affiliation.name + if affiliation != affiliations.last() { ", " } else { "" }
+    [#affiliation.id:] + " " + affiliation.name + if affiliation != affiliations.last() { ", " } else { "" }
   }
   linebreak()
   email
   [
-    #v(0.25cm)
+    #v(0.5cm)
 
-    #text(size: 14pt, weight: "bold", linguify("abstract"))
+    #heading(numbering: none, linguify("abstract"))
 
     #abstract
 

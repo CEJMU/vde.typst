@@ -1,6 +1,7 @@
-#import "vde.typ": conf
+#import "@preview/vde:1.0.0": vde
+//#import "../lib.typ": vde
 
-#show: doc => conf(
+#show: vde.with(
   title: [Test],
   authors: (
     (name: "Max Mustermann", affiliation: "1"),
@@ -11,18 +12,16 @@
     (id: "2", name: "Company")
   ),
   email: [{max,erika}\@university.de, erika\@company.de],
-  abstract: [#lorem(100)],
   lang: "en",
-  doc
+  abstract: [#lorem(100)],
 )
 
-= Introduction
-
+= Introduction <intro>
 #lorem(150)
 
 == Subsection
 
-#lorem(150)
+In @intro we discussed already a lot. #lorem(150)
 
 = Tables
 
@@ -64,11 +63,9 @@
   placement: top
 )
 
-= Acknowledgements
-#lorem(100)
+= Acknowledgements <nonumber>
+The paper @henpat_19 is a very interesting paper.
+#lorem(50)
 
-= References
-The paper @henpat_19 is a very interesting paper
-#lorem(100)
 
 #bibliography("library.bib")
